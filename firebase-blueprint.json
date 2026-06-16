@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Custom user representation",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth User UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Profile creation timestamp"
+        }
+      },
+      "required": ["userId", "email"]
+    },
+    "Meeting": {
+      "title": "Meeting Transcript Note",
+      "description": "A single compiled meeting record including metadata",
+      "type": "object",
+      "properties": {
+        "meetingId": {
+          "type": "string",
+          "description": "Unique meeting identifier"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the owning user"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the compiled meeting"
+        },
+        "date": {
+          "type": "string",
+          "description": "Human-readable display date"
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Full meeting text transcript"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Summarized actions and key notes"
+        },
+        "projects": {
+          "type": "array",
+          "description": "Extracted key projects"
+        },
+        "speakers": {
+          "type": "array",
+          "description": "Detected speaker names"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp in server time"
+        }
+      },
+      "required": ["meetingId", "userId", "title", "date", "transcript", "summary", "projects", "speakers", "createdAt"]
+    },
+    "Segment": {
+      "title": "Recording Audio Segment",
+      "description": "An individual voice segments spoken by a specific person",
+      "type": "object",
+      "properties": {
+        "segmentId": {
+          "type": "string",
+          "description": "Segment ID"
+        },
+        "speakerName": {
+          "type": "string",
+          "description": "Identified speaker"
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Text component of the voice"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Audio play timestamp"
+        }
+      },
+      "required": ["segmentId", "speakerName", "transcript", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Primary user demographics"
+    },
+    "/meetings/{meetingId}": {
+      "schema": "Meeting",
+      "description": "Root collection representing compiling user meetings"
+    },
+    "/meetings/{meetingId}/segments/{segmentId}": {
+      "schema": "Segment",
+      "description": "Sub-collection segment snippets for audio separation"
+    }
+  }
+}

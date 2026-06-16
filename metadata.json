@@ -1,0 +1,6 @@
+{
+  "name": "Yapay Zeka Sesli Not Asistanı",
+  "description": "Konuşmaları dinleyen, ses kaydı alan, konuşmacıları tanıyan ve sorduğunuz sorulara sesli yanıtlar veren mobil ve akıllı saat uyumlu akıllı asistan.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
